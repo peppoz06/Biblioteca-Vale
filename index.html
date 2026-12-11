@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#c9bbff">
+    <meta name="description" content="Tre giorni per scoprire VALE, la nuova biblioteca del Parco del Valentino a Torino.">
+    <title>VALE — Tre giorni, una nuova biblioteca</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="edge-fade edge-fade--top" aria-hidden="true"></div>
+    <div class="edge-fade edge-fade--bottom" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#inizio" aria-label="VALE, torna all'inizio">VALE<span>_</span></a>
+      <span class="topbar-caption">NUOVA BIBLIOTECA · TORINO</span>
+      <a class="topbar-link" href="#programma">SCOPRI IL PROGRAMMA <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="inizio">
+      <section class="hero section-wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> TORINO, PARCO DEL VALENTINO</p>
+          <h1 id="hero-title">Una nuova<br>finestra sul<br><span class="hero-accent">mondo.</span></h1>
+          <p class="hero-intro">Tre giorni per aprire le porte, incontrarsi e perdersi tra le storie. La nuova biblioteca del Valentino ti aspetta.</p>
+          <a class="pill-link" href="#programma">ENTRA NEL PROGRAMMA <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <div class="desktop-window" aria-label="VALE, tutto pronto per una nuova avventura">
+          <div class="window-titlebar">
+            <span class="window-mark">✳</span>
+            <span>vale.exe — nuova avventura</span>
+            <span class="window-controls" aria-hidden="true">_ □ ×</span>
+          </div>
+          <div class="window-inside">
+            <div class="window-copy">
+              <span class="window-kicker">ARCHIVIO DEL FUTURO</span>
+              <strong>Prontə a<br>scoprire?</strong>
+              <span class="window-cursor" aria-hidden="true">↖</span>
+            </div>
+            <div class="window-sticker"><img src="assets/sticker.png" alt=""></div>
+            <div class="window-bottom"><span>11—13 DICEMBRE 2026</span><span>◆ ONLINE / IN PRESENZA</span></div>
+          </div>
+          <span class="window-spark spark-one" aria-hidden="true">✦</span>
+          <span class="window-spark spark-two" aria-hidden="true">✳</span>
+        </div>
+
+        <div class="hero-meta" id="event-summary" aria-live="polite">
+          <span>CARICAMENTO PROGRAMMA…</span>
+        </div>
+      </section>
+
+      <section class="intro section-wrap" aria-labelledby="intro-title">
+        <div class="section-index">01 / UN NUOVO POSTO</div>
+        <div class="intro-content">
+          <p class="eyebrow">LIBRI, IDEE, INCONTRI</p>
+          <h2 id="intro-title">Non è solo<br>una biblioteca.<br><span>È un invito.</span></h2>
+          <p>Dal venerdì alla domenica, VALE apre alla città con un programma di visite, laboratori, musica e storie per tutte le età. Scegli il tuo percorso: qui ogni curiosità trova casa.</p>
+          <div class="intro-stats" id="intro-stats">
+            <div><strong>03</strong><span>GIORNI INSIEME</span></div>
+            <div><strong>96</strong><span>OCCASIONI DA SCOPRIRE</span></div>
+            <div><strong>0 €</strong><span>INGRESSO GRATUITO*</span></div>
+          </div>
+          <p class="small-note">* Fino a esaurimento posti; alcuni eventi sono su prenotazione.</p>
+        </div>
+      </section>
+
+      <section class="program section-wrap" id="programma" aria-labelledby="program-title">
+        <div class="program-heading">
+          <div>
+            <div class="section-index">02 / IL PROGRAMMA</div>
+            <p class="eyebrow">FATTI UN GIRO</p>
+            <h2 id="program-title">Cosa succede<span class="hero-accent">?</span></h2>
+          </div>
+          <p class="program-aside">Scorri, cerca, salva i tuoi appuntamenti con lo sticker. Il tuo mini-programma resta su questo dispositivo.</p>
+        </div>
+
+        <div class="filter-window">
+          <div class="filter-titlebar">
+            <span>✦ VALE_EVENTI.EXE</span>
+            <span aria-hidden="true">_ □ ×</span>
+          </div>
+          <div class="filter-controls">
+            <label class="search-field">
+              <span class="sr-only">Cerca nel programma</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Cerca un evento, una parola…" autocomplete="off">
+            </label>
+            <label class="category-field">
+              <span class="sr-only">Filtra per tipologia</span>
+              <select id="category-filter">
+                <option value="">Tutte le tipologie</option>
+              </select>
+            </label>
+            <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false">
+              <img src="assets/sticker.png" alt="">
+              <span>I MIEI EVENTI</span>
+              <span id="saved-count" class="saved-count">0</span>
+            </button>
+          </div>
+          <div class="day-tabs" id="day-tabs" role="group" aria-label="Filtra gli eventi per giorno"></div>
+          <div class="results-line" aria-live="polite">
+            <span id="results-count">Caricamento…</span>
+            <span id="active-day-label">TUTTI I GIORNI</span>
+          </div>
+        </div>
+
+        <div class="event-list" id="event-list" aria-live="polite" aria-busy="true">
+          <p class="loading-message">Sto aprendo l’archivio…</p>
+        </div>
+      </section>
+
+      <section class="visit section-wrap" aria-labelledby="visit-title">
+        <div class="section-index">03 / CI VEDIAMO LÌ</div>
+        <div class="visit-content">
+          <p class="eyebrow">TROVACI NEL PARCO</p>
+          <h2 id="visit-title">La prossima<br>storia è <span>la tua.</span></h2>
+          <p id="venue-address">Corso Massimo d’Azeglio 15, Torino</p>
+          <a class="pill-link" id="map-link" href="https://maps.google.com/?q=Corso+Massimo+d%27Azeglio+15+Torino" target="_blank" rel="noreferrer">APRI LA MAPPA <span aria-hidden="true">↗</span></a>
+          <div class="visit-window">
+            <div class="window-titlebar"><span>INFO.TXT</span><span aria-hidden="true">_ □ ×</span></div>
+            <div class="visit-info" id="visit-info"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="wordmark" href="#inizio">VALE<span>_</span></a>
+      <span>UNA BIBLIOTECA, MILLE POSSIBILITÀ.</span>
+      <a href="#inizio">TORNA SU ↑</a>
+    </footer>
+    <p class="sr-only" id="status-message" role="status" aria-live="polite"></p>
+  </body>
+</html>
