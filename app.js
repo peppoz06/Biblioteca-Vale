@@ -98,15 +98,9 @@ function eventCard(event) {
   if (event.note) details.push(`<p><strong>Nota</strong>${escapeHTML(event.note)}</p>`);
   if (event.contatto_prenotazione) details.push(`<p><strong>Prenotazioni</strong>${escapeHTML(event.contatto_prenotazione)}</p>`);
   if (event.contatti_informazioni) details.push(`<p><strong>Informazioni</strong>${escapeHTML(event.contatti_informazioni)}</p>`);
-  if (event.fonti?.length) {
-    details.push(`<div><strong>Fonti</strong><div class="event-sources">${event.fonti.map((source, index) => `
-      <a href="${escapeHTML(source)}" target="_blank" rel="noreferrer">Fonte ${index + 1} ↗</a>
-    `).join("")}</div></div>`);
-  }
-  details.push(`<p class="event-id">RIF. ${escapeHTML(event.id)}</p>`);
 
   return `
-    <article class="event-card${isSaved ? " is-saved" : ""}" data-event-id="${escapeHTML(event.id)}">
+    <article class="event-card${isSaved ? " is-saved" : ""}">
       <div class="event-topline">
         <div>
           <p class="event-time">${escapeHTML(formatTime(event))}</p>
@@ -126,7 +120,7 @@ function eventCard(event) {
         ${placePrecision ? `<span class="event-flag">${escapeHTML(placePrecision)}</span>` : ""}
       </div>` : ""}
       <details class="event-details">
-        <summary>Note, contatti e fonti</summary>
+        <summary>Note e contatti</summary>
         <div class="event-details-content">${details.join("")}</div>
       </details>
     </article>

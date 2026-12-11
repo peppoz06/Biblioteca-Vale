@@ -307,10 +307,6 @@ h1, h2, p { margin-top: 0; }
 .event-details-content { display: grid; gap: 10px; padding-top: 12px; font-size: 11px; line-height: 1.45; }
 .event-details-content p { margin: 0; }
 .event-details-content strong { display: block; margin-bottom: 3px; font: 8px var(--mono); text-transform: uppercase; }
-.event-sources { display: flex; flex-wrap: wrap; gap: 6px; }
-.event-sources a { display: inline-block; padding: 6px 8px; border: 1px solid var(--ink); background: white; font: 8px var(--mono); text-decoration: none; }
-.event-sources a:hover { background: var(--lilac); }
-.event-id { color: #666; font-size: 8px; }
 .empty-state, .loading-message { padding: 28px 16px; border: 1.5px solid var(--ink); background: var(--paper); font-size: 13px; text-align: center; }
 
 .visit {
