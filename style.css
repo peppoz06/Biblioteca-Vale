@@ -119,7 +119,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .eyebrow, .section-index, .small-note, .hero-meta, .window-kicker, .window-bottom,
 .filter-titlebar, .results-line, .day-tab, .event-time, .event-category, .event-id,
-.footer, .saved-filter, .filter-controls select, .filter-controls input {
+.saved-filter, .filter-controls select, .filter-controls input {
   font-family: var(--mono);
   letter-spacing: .035em;
 }
@@ -328,9 +328,6 @@ h1, h2, p { margin-top: 0; }
 .map-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; filter: saturate(.82) contrast(1.06); }
 .map-photo-footer { min-height: 27px; padding: 6px 3px 0; font-size: 7px; }
 
-.footer { display: flex; min-height: 73px; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 6vw; border-top: 1.5px solid var(--ink); background: var(--paper); font-size: 8px; }
-.footer > span { max-width: 120px; text-align: center; }
-.footer > a:last-child { font-size: 8px; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (min-width: 700px) {
@@ -357,7 +354,6 @@ h1, h2, p { margin-top: 0; }
   .event-card { min-height: 200px; padding: 20px; }
   .day-heading h3 { font-size: 29px; }
   .visit { align-items: start; }
-  .footer { padding-right: 10vw; padding-left: 10vw; }
 }
 
 @media (min-width: 1100px) {
@@ -366,7 +362,6 @@ h1, h2, p { margin-top: 0; }
   .event-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .event-card { min-height: 218px; }
   .event-title { font-size: 1.65rem; }
-  .footer { padding-right: 12vw; padding-left: 12vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
