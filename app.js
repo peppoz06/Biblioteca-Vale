@@ -52,7 +52,7 @@ function formatTime(event) {
   let label = start;
 
   if (end) {
-    label += ` — ${end === "24:00" ? "24:00 (mezzanotte)" : end}`;
+    label += ` — ${end}`;
   } else {
     label += " · termine non pubblicato";
     if (event.precisione_orario === "inizio") label = `Dalle ${label}`;
@@ -92,12 +92,6 @@ function categoryLabel(category) {
 function eventCard(event) {
   const isSaved = savedEvents.has(event.id);
   const placePrecision = formatPlacePrecision(event);
-  const details = [];
-
-  if (event.gruppo) details.push(`<p><strong>Parte di</strong>${escapeHTML(event.gruppo)}</p>`);
-  if (event.note) details.push(`<p><strong>Nota</strong>${escapeHTML(event.note)}</p>`);
-  if (event.contatto_prenotazione) details.push(`<p><strong>Prenotazioni</strong>${escapeHTML(event.contatto_prenotazione)}</p>`);
-  if (event.contatti_informazioni) details.push(`<p><strong>Informazioni</strong>${escapeHTML(event.contatti_informazioni)}</p>`);
 
   return `
     <article class="event-card${isSaved ? " is-saved" : ""}">
@@ -119,10 +113,6 @@ function eventCard(event) {
         ${event.prenotazione_obbligatoria ? `<span class="event-flag event-flag--booking">Su prenotazione</span>` : ""}
         ${placePrecision ? `<span class="event-flag">${escapeHTML(placePrecision)}</span>` : ""}
       </div>` : ""}
-      <details class="event-details">
-        <summary>Note e contatti</summary>
-        <div class="event-details-content">${details.join("")}</div>
-      </details>
     </article>
   `;
 }
@@ -146,21 +136,10 @@ function fillCategories(events) {
   `).join("")}`;
 }
 
-function renderVisitInfo(metadata) {
-  const sources = Object.entries(metadata.fonti).slice(0, 4);
-  document.querySelector("#venue-address").textContent = metadata.indirizzo;
-  document.querySelector("#map-link").href = `https://maps.google.com/?q=${encodeURIComponent(metadata.indirizzo)}`;
-  document.querySelector("#visit-info").innerHTML = `
-    <p><strong>ACCESSO</strong><br>${escapeHTML(metadata.accesso)}</p>
-    <p><strong>AMBITO DEL PROGRAMMA</strong><br>${escapeHTML(metadata.ambito)}</p>
-    <p><strong>AGGIORNATO</strong><br>${escapeHTML(metadata.aggiornato)} · ${escapeHTML(metadata.timezone)}</p>
-    <p><strong>NOTE SUL PROGRAMMA</strong></p>
-    <ul>${metadata.note.map((note) => `<li>${escapeHTML(note)}</li>`).join("")}</ul>
-    <p><strong>FONTI PRINCIPALI</strong></p>
-    <div class="source-list">${sources.map(([label, url]) => `
-      <a href="${escapeHTML(url)}" target="_blank" rel="noreferrer">${escapeHTML(label.replaceAll("_", " "))} ↗</a>
-    `).join("")}</div>
-  `;
+function updateMapLinks(metadata) {
+  const mapUrl = `https://maps.google.com/?q=${encodeURIComponent(metadata.indirizzo)}`;
+  document.querySelector("#map-link").href = mapUrl;
+  document.querySelector("#map-image-link").href = mapUrl;
 }
 
 function observeCards() {
@@ -259,7 +238,7 @@ fetch("./vale_eventi_2026_y2k.json")
     if (!Array.isArray(eventData.eventi)) throw new Error("Il programma non contiene un elenco di eventi valido.");
     data = eventData;
     fillCategories(data.eventi);
-    renderVisitInfo(data);
+    updateMapLinks(data);
     summary.innerHTML = `<span>${data.eventi.length} APPUNTAMENTI</span><span>11—13 DICEMBRE 2026</span><span>INGRESSO GRATUITO</span>`;
     document.querySelector("#intro-stats div:nth-child(2) strong").textContent = String(data.eventi.length).padStart(2, "0");
     renderAll();
